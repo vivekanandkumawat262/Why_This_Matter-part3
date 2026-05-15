@@ -1,0 +1,168 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Source+Sans+3:wght@400;600&display=swap');
+  .site-wrap { font-family: 'Source Sans 3', sans-serif; color: var(--color-text-primary); max-width: 860px; margin: 0 auto; padding: 0 0 3rem; }
+  .hero { background: linear-gradient(135deg, #0F6E56 0%, #1D9E75 60%, #5DCAA5 100%); padding: 3rem 2rem 2.5rem; border-radius: var(--border-radius-lg); margin-bottom: 2.5rem; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; top: -40px; right: -40px; width: 220px; height: 220px; background: rgba(255,255,255,0.07); border-radius: 50%; }
+  .hero::after { content: ''; position: absolute; bottom: -60px; left: 60px; width: 160px; height: 160px; background: rgba(255,255,255,0.05); border-radius: 50%; }
+  .hero-tag { display: inline-block; background: rgba(255,255,255,0.18); color: #E1F5EE; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; padding: 5px 14px; border-radius: 20px; margin-bottom: 1rem; font-weight: 600; }
+  .hero h1 { font-family: 'Playfair Display', serif; font-size: 2.6rem; color: #fff; margin: 0 0 0.75rem; line-height: 1.15; }
+  .hero p { color: #9FE1CB; font-size: 1.05rem; max-width: 560px; line-height: 1.7; margin: 0; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: 1.55rem; margin: 0 0 1.25rem; color: var(--color-text-primary); }
+  .stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 2.5rem; }
+  .stat-card { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 1.1rem 1.25rem; }
+  .stat-card .num { font-family: 'Playfair Display', serif; font-size: 2rem; color: #0F6E56; margin: 0 0 4px; }
+  .stat-card .lbl { font-size: 13px; color: var(--color-text-secondary); line-height: 1.4; }
+  .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-bottom: 2.5rem; }
+  .info-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1.25rem; }
+  .info-card .icon-wrap { width: 40px; height: 40px; border-radius: var(--border-radius-md); display: flex; align-items: center; justify-content: center; margin-bottom: 0.75rem; font-size: 20px; }
+  .icon-green { background: #E1F5EE; color: #0F6E56; }
+  .icon-amber { background: #FAEEDA; color: #854F0B; }
+  .icon-blue { background: #E6F1FB; color: #185FA5; }
+  .icon-coral { background: #FAECE7; color: #993C1D; }
+  .icon-purple { background: #EEEDFE; color: #534AB7; }
+  .info-card h3 { font-size: 1rem; font-weight: 600; margin: 0 0 0.4rem; }
+  .info-card p { font-size: 0.9rem; color: var(--color-text-secondary); margin: 0; line-height: 1.6; }
+  .vs-section { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1.5rem; margin-bottom: 2.5rem; }
+  .vs-row { display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; gap: 1rem; }
+  .vs-col h4 { font-size: 0.82rem; letter-spacing: 1px; text-transform: uppercase; color: var(--color-text-secondary); margin: 0 0 0.75rem; font-weight: 600; }
+  .vs-col.old h4 { color: #993C1D; }
+  .vs-col.new h4 { color: #0F6E56; }
+  .vs-item { font-size: 0.9rem; color: var(--color-text-secondary); padding: 5px 0; border-bottom: 0.5px solid var(--color-border-tertiary); }
+  .vs-item:last-child { border-bottom: none; }
+  .vs-item.bad { color: #D85A30; }
+  .vs-item.good { color: #0F6E56; }
+  .vs-divider { display: flex; align-items: center; justify-content: center; padding-top: 1.5rem; }
+  .vs-badge { background: var(--color-background-secondary); border: 0.5px solid var(--color-border-secondary); border-radius: 50%; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; color: var(--color-text-secondary); }
+  .challenge-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-bottom: 2.5rem; }
+  .challenge-pill { border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1rem 1.1rem; }
+  .challenge-pill .tag { font-size: 11px; letter-spacing: 1px; text-transform: uppercase; font-weight: 600; margin-bottom: 0.5rem; }
+  .challenge-pill h4 { font-size: 0.95rem; font-weight: 600; margin: 0 0 0.35rem; }
+  .challenge-pill p { font-size: 0.85rem; color: var(--color-text-secondary); margin: 0; line-height: 1.5; }
+  .cta-box { background: #0F6E56; border-radius: var(--border-radius-lg); padding: 2rem; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 1.5rem; }
+  .cta-box h2 { font-family: 'Playfair Display', serif; color: #fff; font-size: 1.4rem; margin: 0 0 0.5rem; }
+  .cta-box p { color: #9FE1CB; font-size: 0.9rem; margin: 0; line-height: 1.6; }
+  .cta-checks { display: flex; flex-direction: column; gap: 6px; min-width: 180px; }
+  .cta-check { display: flex; align-items: center; gap: 8px; color: #E1F5EE; font-size: 0.88rem; }
+  .cta-check i { color: #5DCAA5; font-size: 16px; }
+  .divider { border: none; border-top: 0.5px solid var(--color-border-tertiary); margin: 2rem 0; }
+  @media (max-width: 540px) {
+    .hero h1 { font-size: 1.8rem; }
+    .vs-row { grid-template-columns: 1fr; }
+    .vs-divider { display: none; }
+    .cta-box { grid-template-columns: 1fr; }
+  }
+</style>
+
+<div class="site-wrap">
+  <div class="hero">
+    <div class="hero-tag">Syngenta Hackathon · Context Brief</div>
+    <h1>Why This Matters</h1>
+    <p>Millions of Indian farmers are one bad season away from crisis — and the difference is often just one piece of advice, arriving too late.</p>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat-card">
+      <div class="num">150M</div>
+      <div class="lbl">Farming households in India</div>
+    </div>
+    <div class="stat-card">
+      <div class="num">&lt;5 ac</div>
+      <div class="lbl">Most farmers have very small landholdings</div>
+    </div>
+    <div class="stat-card">
+      <div class="num">Days</div>
+      <div class="lbl">Window before pests destroy a crop</div>
+    </div>
+    <div class="stat-card">
+      <div class="num">22+</div>
+      <div class="lbl">Languages spoken across farming regions</div>
+    </div>
+  </div>
+
+  <h2 class="section-title">The chain of failure</h2>
+  <div class="cards-grid">
+    <div class="info-card">
+      <div class="icon-wrap icon-amber"><i class="ti ti-clock" aria-hidden="true"></i></div>
+      <h3>No timely advice</h3>
+      <p>Farmers often don't get expert guidance on crops, soil, fertilizer, or pests when they actually need it.</p>
+    </div>
+    <div class="info-card">
+      <div class="icon-wrap icon-coral"><i class="ti ti-bug" aria-hidden="true"></i></div>
+      <h3>Small delay → big damage</h3>
+      <p>A missed pest alert or late intervention can let a problem spread until the entire crop is unsaveable.</p>
+    </div>
+    <div class="info-card">
+      <div class="icon-wrap icon-purple"><i class="ti ti-trending-down" aria-hidden="true"></i></div>
+      <h3>Season of lost income</h3>
+      <p>A failed harvest means no income for the whole family, more debt, and deepening poverty.</p>
+    </div>
+    <div class="info-card">
+      <div class="icon-wrap icon-blue"><i class="ti ti-map-pin" aria-hidden="true"></i></div>
+      <h3>Every village is different</h3>
+      <p>Advice useful in Andhra Pradesh this week may be irrelevant in Punjab. Climate, crop, and season all vary.</p>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <h2 class="section-title">Old methods vs. what's actually needed</h2>
+  <div class="vs-section">
+    <div class="vs-row">
+      <div class="vs-col old">
+        <h4>Traditional approach</h4>
+        <div class="vs-item bad"><i class="ti ti-x" style="font-size:14px;margin-right:6px;vertical-align:-1px" aria-hidden="true"></i>Same message for all farmers</div>
+        <div class="vs-item bad"><i class="ti ti-x" style="font-size:14px;margin-right:6px;vertical-align:-1px" aria-hidden="true"></i>Fixed field visit schedules</div>
+        <div class="vs-item bad"><i class="ti ti-x" style="font-size:14px;margin-right:6px;vertical-align:-1px" aria-hidden="true"></i>Generic, one-size advice</div>
+        <div class="vs-item bad"><i class="ti ti-x" style="font-size:14px;margin-right:6px;vertical-align:-1px" aria-hidden="true"></i>Too slow for urgent problems</div>
+      </div>
+      <div class="vs-divider"><div class="vs-badge">VS</div></div>
+      <div class="vs-col new">
+        <h4>What farmers need</h4>
+        <div class="vs-item good"><i class="ti ti-check" style="font-size:14px;margin-right:6px;vertical-align:-1px" aria-hidden="true"></i>Hyper-local, personalized advice</div>
+        <div class="vs-item good"><i class="ti ti-check" style="font-size:14px;margin-right:6px;vertical-align:-1px" aria-hidden="true"></i>Real-time, on-demand support</div>
+        <div class="vs-item good"><i class="ti ti-check" style="font-size:14px;margin-right:6px;vertical-align:-1px" aria-hidden="true"></i>Multi-language communication</div>
+        <div class="vs-item good"><i class="ti ti-check" style="font-size:14px;margin-right:6px;vertical-align:-1px" aria-hidden="true"></i>Fast response before damage spreads</div>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="section-title">Real-world constraints your solution must handle</h2>
+  <div class="challenge-grid">
+    <div class="challenge-pill">
+      <div class="tag" style="color:#185FA5;">Connectivity</div>
+      <h4>Low or no internet</h4>
+      <p>Many villages have weak networks. Apps must work offline or on slow connections.</p>
+    </div>
+    <div class="challenge-pill">
+      <div class="tag" style="color:#534AB7;">Language</div>
+      <h4>Many languages</h4>
+      <p>Hindi, Tamil, Telugu, Punjabi, Bengali — solutions must speak the farmer's language.</p>
+    </div>
+    <div class="challenge-pill">
+      <div class="tag" style="color:#854F0B;">Trust</div>
+      <h4>Trust is earned slowly</h4>
+      <p>Technology must help field workers build relationships, not replace them.</p>
+    </div>
+    <div class="challenge-pill">
+      <div class="tag" style="color:#993C1D;">Urgency</div>
+      <h4>Biology doesn't wait</h4>
+      <p>Pest or disease problems can escalate in days. Speed of response is everything.</p>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="cta-box">
+    <div>
+      <h2>What Syngenta is looking for</h2>
+      <p>Not academic exercises or polished demos — real architectures that can be piloted, scaled, and put into the hands of millions of farmers.</p>
+    </div>
+    <div class="cta-checks">
+      <div class="cta-check"><i class="ti ti-check" aria-hidden="true"></i>Practical AI systems</div>
+      <div class="cta-check"><i class="ti ti-check" aria-hidden="true"></i>Scalable architecture</div>
+      <div class="cta-check"><i class="ti ti-check" aria-hidden="true"></i>Real-world impact</div>
+      <div class="cta-check"><i class="ti ti-check" aria-hidden="true"></i>Talent they can work with</div>
+    </div>
+  </div>
+</div>
